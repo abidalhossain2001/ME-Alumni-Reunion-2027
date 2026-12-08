@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mechanical Alumni Reunion 2027 | Profile Picture Maker</title>
+<meta name="description" content="Create your Mechanical Alumni Reunion 2027 profile picture with your photo, name and batch.">
+<style>
+:root{--blue:#0759d5;--orange:#ff7624;--ink:#14213d}
+*{box-sizing:border-box}
+body{margin:0;background:#f2f6fc;color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+header{background:linear-gradient(115deg,#0874e9,#13a1f5);color:white;text-align:center;padding:26px 16px 22px}
+header h1{margin:0 0 7px;font-size:clamp(21px,4vw,32px)}
+header p{margin:0;font-size:14px;opacity:.95}
+main{max-width:1050px;margin:22px auto;padding:0 14px;display:grid;grid-template-columns:minmax(0,1fr) minmax(290px,.82fr);gap:22px;align-items:start}
+.panel{background:#fff;border-radius:18px;padding:18px;box-shadow:0 8px 28px #17365d12}
+.preview-wrap{width:100%;max-width:620px;margin:auto}
+canvas{width:100%;height:auto;display:block;border-radius:8px;background:#e8eef6}
+h2{font-size:19px;margin:0 0 16px}
+.field{margin:0 0 16px}
+label{display:block;font-weight:700;font-size:14px;margin-bottom:7px}
+input[type=text],input[type=file]{width:100%;border:1px solid #cbd5e1;border-radius:9px;padding:11px 12px;font:inherit;background:white}
+input[type=range]{width:100%;accent-color:var(--blue)}
+.hint{font-size:12px;color:#66758b;margin-top:5px}
+.range-line{display:flex;justify-content:space-between;font-size:13px;color:#52627a;margin-bottom:5px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+button{border:0;border-radius:10px;padding:13px 16px;font-weight:700;font-size:14px;cursor:pointer}
+.primary{background:var(--blue);color:#fff;flex:1}
+.secondary{background:#e9f1ff;color:#164a9c}
+button:disabled{opacity:.45;cursor:not-allowed}
+.note{background:#fff8e8;border-left:4px solid #f4b400;padding:11px 12px;border-radius:7px;font-size:12px;line-height:1.5;color:#69511c;margin-top:14px}
+footer{text-align:center;color:#718096;font-size:12px;padding:0 12px 24px}
+@media(max-width:760px){main{grid-template-columns:1fr;margin-top:14px}.panel{padding:14px}header{padding:22px 12px}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Mechanical Alumni Reunion 2027</h1>
+  <p>Create your official reunion profile picture</p>
+</header>
+<main>
+  <section class="panel">
+    <h2>Your profile picture</h2>
+    <div class="preview-wrap"><canvas id="preview" width="1536" height="1536" aria-label="Reunion profile picture preview"></canvas></div>
+    <div class="actions">
+      <button class="primary" id="download" disabled>Download PNG</button>
+      <button class="secondary" id="reset">Reset photo</button>
+    </div>
+  </section>
+  <section class="panel">
+    <h2>Customize your frame</h2>
+    <div class="field">
+      <label for="photo">1. Upload your photograph</label>
+      <input id="photo" type="file" accept="image/*">
+      <div class="hint">For best results, use a clear portrait photo.</div>
+    </div>
+    <div class="field">
+      <label for="name">2. Your name</label>
+      <input id="name" type="text" maxlength="34" placeholder="Enter your full name">
+    </div>
+    <div class="field">
+      <label for="batch">3. Your batch</label>
+      <input id="batch" type="text" maxlength="24" placeholder="e.g. ME 2018">
+    </div>
+    <div class="field">
+      <div class="range-line"><label for="zoom">Photo zoom</label><span id="zoomVal">1.00×</span></div>
+      <input id="zoom" type="range" min="1" max="2.5" step=".01" value="1">
+    </div>
+    <div class="field">
+      <div class="range-line"><label for="moveX">Move photo left / right</label><span id="xVal">0</span></div>
+      <input id="moveX" type="range" min="-450" max="450" step="1" value="0">
+    </div>
+    <div class="field">
+      <div class="range-line"><label for="moveY">Move photo up / down</label><span id="yVal">0</span></div>
+      <input id="moveY" type="range" min="-450" max="450" step="1" value="0">
+    </div>
+    <div class="note">Your photo is processed in your browser. It is not uploaded to a server. Add your name and batch, adjust the photo, then download your PNG.</div>
+  </section>
+</main>
+<footer>Mechanical Alumni Reunion 2027 · IUBAT</footer>
+<script>
+const W=1536,H=1536;
+const canvas=document.getElementById('preview'),ctx=canvas.getContext('2d');
+const frame=new Image(); frame.src='frame.png';
+let photo=null;
+const $=id=>document.getElementById(id);
+function draw(){
+  ctx.clearRect(0,0,W,H);
+  if(photo){
+    const base=Math.max(W/photo.width,H/photo.height);
+    const scale=base*Number($('zoom').value);
+    const dw=photo.width*scale, dh=photo.height*scale;
+    const dx=(W-dw)/2+Number($('moveX').value);
+    const dy=(H-dh)/2+Number($('moveY').value);
+    ctx.drawImage(photo,dx,dy,dw,dh);
+  } else {
+    ctx.fillStyle='#eaf2fb';ctx.fillRect(0,0,W,H);
+  }
+  if(frame.complete) ctx.drawImage(frame,0,0,W,H);
+  // User-entered text is printed over the designated Name / Batch lines.
+  const name=$('name').value.trim(), batch=$('batch').value.trim();
+  ctx.textBaseline='alphabetic';
+  ctx.textAlign='left';
+  function fittedText(text,x,y,maxWidth,color){
+    if(!text)return;
+    let size=51;
+    ctx.font=`700 ${size}px Arial, Helvetica, sans-serif`;
+    while(ctx.measureText(text).width>maxWidth && size>22){
+      size-=1;ctx.font=`700 ${size}px Arial, Helvetica, sans-serif`;
+    }
+    ctx.fillStyle=color;ctx.fillText(text,x,y);
+  }
+  fittedText(name,570,1337,610,'#f13b1b');
+  fittedText(batch,570,1394,610,'#075bd2');
+  $('download').disabled=!photo;
+  $('zoomVal').textContent=Number($('zoom').value).toFixed(2)+'×';
+  $('xVal').textContent=$('moveX').value;
+  $('yVal').textContent=$('moveY').value;
+}
+frame.onload=draw;
+$('photo').addEventListener('change',e=>{
+  const file=e.target.files&&e.target.files[0]; if(!file)return;
+  const url=URL.createObjectURL(file),img=new Image();
+  img.onload=()=>{photo=img;URL.revokeObjectURL(url);$('zoom').value=1;$('moveX').value=0;$('moveY').value=0;draw();};
+  img.onerror=()=>{URL.revokeObjectURL(url);alert('Could not load this image. Please try another photo.');};
+  img.src=url;
+});
+['name','batch','zoom','moveX','moveY'].forEach(id=>$(id).addEventListener('input',draw));
+$('reset').addEventListener('click',()=>{
+  photo=null;$('photo').value='';$('zoom').value=1;$('moveX').value=0;$('moveY').value=0;draw();
+});
+$('download').addEventListener('click',()=>{
+  if(!photo)return;
+  canvas.toBlob(blob=>{
+    if(!blob)return;
+    const url=URL.createObjectURL(blob),a=document.createElement('a');
+    const safe=($('name').value.trim()||'reunion-profile').replace(/[^a-z0-9_-]+/gi,'-');
+    a.href=url;a.download=safe+'-mechanical-reunion-2027.png';a.click();
+    setTimeout(()=>URL.revokeObjectURL(url),1000);
+  },'image/png');
+});
+draw();
+</script>
+</body>
+</html>
