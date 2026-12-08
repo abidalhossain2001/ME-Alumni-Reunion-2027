@@ -1,14 +1,21 @@
-# Mechanical Alumni Reunion 2027 – Profile Picture Maker
+# IUBAT Mechanical Alumni Reunion 2027 — Profile Picture Maker
 
-A mobile-friendly GitHub Pages website. Visitors can upload a photo, adjust zoom and position, enter their name and batch, and download a PNG.
+A static, mobile-friendly website based on the supplied reunion frame.
 
-## Publish with GitHub Pages
-1. Create a new public GitHub repository, for example `mechanical-reunion-2027`.
-2. Upload **both** `index.html` and `frame.png` to the repository root.
-3. Open **Settings → Pages**.
-4. Under **Build and deployment**, select **Deploy from a branch**.
-5. Select branch **main** and folder **/(root)**, then Save.
-6. After GitHub publishes the site, your link will look like:
-   `https://YOUR-GITHUB-USERNAME.github.io/mechanical-reunion-2027/`
+## Run locally
+Open `index.html` in a modern browser. For best compatibility, you can also run a local static server from this folder:
 
-No backend or database is required. Photos are processed locally in each visitor's browser.
+```bash
+python -m http.server 8000
+```
+
+Then visit http://localhost:8000.
+
+## Publish free with GitHub Pages
+1. Create a new GitHub repository.
+2. Upload `index.html` and the `assets` folder (keep the folder structure).
+3. Open the repository's **Settings → Pages**.
+4. Under **Build and deployment**, select **Deploy from a branch**, choose `main` and `/ (root)`, then save.
+5. Wait for GitHub Pages to publish the site and open the URL it provides.
+
+The photo is processed locally in the visitor's browser; no photo upload server is required.

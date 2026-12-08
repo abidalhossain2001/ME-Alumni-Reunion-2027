@@ -1,145 +1,245 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mechanical Alumni Reunion 2027 | Profile Picture Maker</title>
-<meta name="description" content="Create your Mechanical Alumni Reunion 2027 profile picture with your photo, name and batch.">
-<style>
-:root{--blue:#0759d5;--orange:#ff7624;--ink:#14213d}
-*{box-sizing:border-box}
-body{margin:0;background:#f2f6fc;color:var(--ink);font-family:Arial,Helvetica,sans-serif}
-header{background:linear-gradient(115deg,#0874e9,#13a1f5);color:white;text-align:center;padding:26px 16px 22px}
-header h1{margin:0 0 7px;font-size:clamp(21px,4vw,32px)}
-header p{margin:0;font-size:14px;opacity:.95}
-main{max-width:1050px;margin:22px auto;padding:0 14px;display:grid;grid-template-columns:minmax(0,1fr) minmax(290px,.82fr);gap:22px;align-items:start}
-.panel{background:#fff;border-radius:18px;padding:18px;box-shadow:0 8px 28px #17365d12}
-.preview-wrap{width:100%;max-width:620px;margin:auto}
-canvas{width:100%;height:auto;display:block;border-radius:8px;background:#e8eef6}
-h2{font-size:19px;margin:0 0 16px}
-.field{margin:0 0 16px}
-label{display:block;font-weight:700;font-size:14px;margin-bottom:7px}
-input[type=text],input[type=file]{width:100%;border:1px solid #cbd5e1;border-radius:9px;padding:11px 12px;font:inherit;background:white}
-input[type=range]{width:100%;accent-color:var(--blue)}
-.hint{font-size:12px;color:#66758b;margin-top:5px}
-.range-line{display:flex;justify-content:space-between;font-size:13px;color:#52627a;margin-bottom:5px}
-.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
-button{border:0;border-radius:10px;padding:13px 16px;font-weight:700;font-size:14px;cursor:pointer}
-.primary{background:var(--blue);color:#fff;flex:1}
-.secondary{background:#e9f1ff;color:#164a9c}
-button:disabled{opacity:.45;cursor:not-allowed}
-.note{background:#fff8e8;border-left:4px solid #f4b400;padding:11px 12px;border-radius:7px;font-size:12px;line-height:1.5;color:#69511c;margin-top:14px}
-footer{text-align:center;color:#718096;font-size:12px;padding:0 12px 24px}
-@media(max-width:760px){main{grid-template-columns:1fr;margin-top:14px}.panel{padding:14px}header{padding:22px 12px}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#087ff0">
+  <title>IUBAT Mechanical Alumni Reunion 2027 — Profile Picture Maker</title>
+  <style>
+    :root { --blue:#087ff0; --deep:#0756df; --orange:#ff7925; --ink:#15233b; }
+    * { box-sizing:border-box; }
+    body {
+      margin:0; min-height:100vh; color:var(--ink);
+      font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+      background:linear-gradient(145deg,#eaf6ff,#f7fbff 48%,#e6f1ff);
+    }
+    header {
+      padding:30px 18px 22px; text-align:center; color:white;
+      background:linear-gradient(125deg,#0789f4,#0756df);
+    }
+    header h1 { margin:0; font-size:clamp(1.45rem,4vw,2.25rem); line-height:1.15; }
+    header p { margin:10px auto 0; max-width:620px; color:#e7f4ff; line-height:1.5; }
+    main { width:min(1040px, calc(100% - 28px)); margin:28px auto 44px; }
+    .layout {
+      display:grid; grid-template-columns:minmax(0,1.05fr) minmax(300px,.95fr);
+      gap:24px; align-items:start;
+    }
+    .panel {
+      background:white; border:1px solid #dce9f7; border-radius:22px;
+      padding:20px; box-shadow:0 12px 34px #174d8012;
+    }
+    .preview-wrap {
+      width:min(100%,590px); margin:auto; overflow:hidden; border-radius:15px;
+      background:#e9f1fb; line-height:0;
+    }
+    canvas { display:block; width:100%; height:auto; touch-action:none; cursor:grab; }
+    canvas.dragging { cursor:grabbing; }
+    h2 { font-size:1.15rem; margin:0 0 16px; }
+    .hint { font-size:.9rem; color:#66758b; line-height:1.5; margin:13px 2px 0; }
+    .field { margin:0 0 22px; }
+    .field label { display:flex; justify-content:space-between; gap:12px; font-weight:650; margin-bottom:10px; }
+    input[type=file] {
+      display:block; width:100%; padding:13px; border:1.5px dashed #9db8d6;
+      border-radius:12px; background:#f6faff; color:#40516a;
+    }
+    input[type=range] { width:100%; accent-color:var(--blue); cursor:pointer; }
+    .actions { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:26px; }
+    button {
+      border:0; border-radius:12px; padding:14px 16px; font-weight:750;
+      font-size:.96rem; cursor:pointer; transition:transform .15s,opacity .15s;
+    }
+    button:hover { transform:translateY(-1px); }
+    button:disabled { opacity:.45; cursor:not-allowed; transform:none; }
+    .primary { background:var(--orange); color:white; }
+    .secondary { background:#eaf3ff; color:#0756b5; }
+    .status { min-height:22px; margin:14px 0 0; color:#536780; font-size:.88rem; }
+    footer { text-align:center; padding:0 16px 28px; color:#708198; font-size:.82rem; }
+    @media(max-width:760px) {
+      header { padding:25px 16px 20px; }
+      main { margin:18px auto 30px; }
+      .layout { grid-template-columns:1fr; gap:16px; }
+      .panel { padding:16px; border-radius:18px; }
+      .controls { order:2; }
+      .preview-panel { order:1; }
+    }
+  </style>
 </head>
 <body>
-<header>
-  <h1>Mechanical Alumni Reunion 2027</h1>
-  <p>Create your official reunion profile picture</p>
-</header>
-<main>
-  <section class="panel">
-    <h2>Your profile picture</h2>
-    <div class="preview-wrap"><canvas id="preview" width="1536" height="1536" aria-label="Reunion profile picture preview"></canvas></div>
-    <div class="actions">
-      <button class="primary" id="download" disabled>Download PNG</button>
-      <button class="secondary" id="reset">Reset photo</button>
+  <header>
+    <h1>IUBAT Mechanical Alumni Reunion 2027</h1>
+    <p>Create your reunion profile picture. Add your photo, adjust its position, and download it with the official frame.</p>
+  </header>
+
+  <main>
+    <div class="layout">
+      <section class="panel preview-panel">
+        <h2>Your profile picture preview</h2>
+        <div class="preview-wrap">
+          <canvas id="preview" width="2048" height="2048" aria-label="Reunion profile picture preview"></canvas>
+        </div>
+        <p class="hint">Drag the photo to reposition it. Use the zoom control to fit your face inside the frame.</p>
+      </section>
+
+      <section class="panel controls">
+        <h2>Customize your picture</h2>
+        <div class="field">
+          <label for="photo">1. Upload your photo</label>
+          <input id="photo" type="file" accept="image/png,image/jpeg,image/webp">
+        </div>
+        <div class="field">
+          <label for="zoom"><span>2. Zoom</span><output id="zoomValue">1.0×</output></label>
+          <input id="zoom" type="range" min="1" max="3" step="0.01" value="1" disabled>
+        </div>
+        <div class="actions">
+          <button class="secondary" id="reset" disabled>Reset position</button>
+          <button class="primary" id="download" disabled>Download picture</button>
+        </div>
+        <p class="status" id="status" role="status">Upload a JPG or PNG photo to get started.</p>
+        <p class="hint">Tip: A front-facing, square or portrait photo usually gives the best result. Your image is processed in your browser and is not uploaded to a server.</p>
+      </section>
     </div>
-  </section>
-  <section class="panel">
-    <h2>Customize your frame</h2>
-    <div class="field">
-      <label for="photo">1. Upload your photograph</label>
-      <input id="photo" type="file" accept="image/*">
-      <div class="hint">For best results, use a clear portrait photo.</div>
-    </div>
-    <div class="field">
-      <label for="name">2. Your name</label>
-      <input id="name" type="text" maxlength="34" placeholder="Enter your full name">
-    </div>
-    <div class="field">
-      <label for="batch">3. Your batch</label>
-      <input id="batch" type="text" maxlength="24" placeholder="e.g. ME 2018">
-    </div>
-    <div class="field">
-      <div class="range-line"><label for="zoom">Photo zoom</label><span id="zoomVal">1.00×</span></div>
-      <input id="zoom" type="range" min="1" max="2.5" step=".01" value="1">
-    </div>
-    <div class="field">
-      <div class="range-line"><label for="moveX">Move photo left / right</label><span id="xVal">0</span></div>
-      <input id="moveX" type="range" min="-450" max="450" step="1" value="0">
-    </div>
-    <div class="field">
-      <div class="range-line"><label for="moveY">Move photo up / down</label><span id="yVal">0</span></div>
-      <input id="moveY" type="range" min="-450" max="450" step="1" value="0">
-    </div>
-    <div class="note">Your photo is processed in your browser. It is not uploaded to a server. Add your name and batch, adjust the photo, then download your PNG.</div>
-  </section>
-</main>
-<footer>Mechanical Alumni Reunion 2027 · IUBAT</footer>
+  </main>
+  <footer>Made for the IUBAT Mechanical Alumni Reunion 2027</footer>
+
 <script>
-const W=1536,H=1536;
-const canvas=document.getElementById('preview'),ctx=canvas.getContext('2d');
-const frame=new Image(); frame.src='frame.png';
-let photo=null;
-const $=id=>document.getElementById(id);
-function draw(){
-  ctx.clearRect(0,0,W,H);
-  if(photo){
-    const base=Math.max(W/photo.width,H/photo.height);
-    const scale=base*Number($('zoom').value);
-    const dw=photo.width*scale, dh=photo.height*scale;
-    const dx=(W-dw)/2+Number($('moveX').value);
-    const dy=(H-dh)/2+Number($('moveY').value);
-    ctx.drawImage(photo,dx,dy,dw,dh);
-  } else {
-    ctx.fillStyle='#eaf2fb';ctx.fillRect(0,0,W,H);
-  }
-  if(frame.complete) ctx.drawImage(frame,0,0,W,H);
-  // User-entered text is printed over the designated Name / Batch lines.
-  const name=$('name').value.trim(), batch=$('batch').value.trim();
-  ctx.textBaseline='alphabetic';
-  ctx.textAlign='left';
-  function fittedText(text,x,y,maxWidth,color){
-    if(!text)return;
-    let size=51;
-    ctx.font=`700 ${size}px Arial, Helvetica, sans-serif`;
-    while(ctx.measureText(text).width>maxWidth && size>22){
-      size-=1;ctx.font=`700 ${size}px Arial, Helvetica, sans-serif`;
+(() => {
+  const canvas = document.getElementById('preview');
+  const ctx = canvas.getContext('2d');
+  const photoInput = document.getElementById('photo');
+  const zoomInput = document.getElementById('zoom');
+  const zoomValue = document.getElementById('zoomValue');
+  const downloadBtn = document.getElementById('download');
+  const resetBtn = document.getElementById('reset');
+  const status = document.getElementById('status');
+  const W = canvas.width, H = canvas.height;
+
+  let frame = new Image(), frameReady = false, userImage = null;
+  let zoom = 1, offsetX = 0, offsetY = 0, baseScale = 1;
+  let pointer = null, startX = 0, startY = 0, originX = 0, originY = 0;
+
+  function prepareFrame() {
+    const off = document.createElement('canvas');
+    off.width = W; off.height = H;
+    const c = off.getContext('2d', { willReadFrequently:true });
+    c.drawImage(frame, 0, 0, W, H);
+    const pixels = c.getImageData(0, 0, W, H);
+    const d = pixels.data;
+    const total = W * H;
+    const seen = new Uint8Array(total);
+    const stack = new Int32Array(total);
+    let top = 0;
+    const seed = Math.floor(H / 2) * W + Math.floor(W / 2);
+    stack[top++] = seed; seen[seed] = 1;
+    while (top) {
+      const idx = stack[--top], p = idx * 4;
+      if (d[p] > 38 || d[p+1] > 38 || d[p+2] > 38) continue;
+      d[p+3] = 0;
+      const x = idx % W, y = (idx / W) | 0;
+      const neighbors = [];
+      if (x > 0) neighbors.push(idx-1);
+      if (x < W-1) neighbors.push(idx+1);
+      if (y > 0) neighbors.push(idx-W);
+      if (y < H-1) neighbors.push(idx+W);
+      for (const n of neighbors) {
+        if (!seen[n]) {
+          seen[n] = 1;
+          const q = n*4;
+          if (d[q] <= 38 && d[q+1] <= 38 && d[q+2] <= 38) stack[top++] = n;
+        }
+      }
     }
-    ctx.fillStyle=color;ctx.fillText(text,x,y);
+    c.putImageData(pixels, 0, 0);
+    const transparentFrame = new Image();
+    transparentFrame.onload = () => { frame = transparentFrame; frameReady = true; draw(); };
+    transparentFrame.src = off.toDataURL('image/png');
   }
-  fittedText(name,570,1337,610,'#f13b1b');
-  fittedText(batch,570,1394,610,'#075bd2');
-  $('download').disabled=!photo;
-  $('zoomVal').textContent=Number($('zoom').value).toFixed(2)+'×';
-  $('xVal').textContent=$('moveX').value;
-  $('yVal').textContent=$('moveY').value;
-}
-frame.onload=draw;
-$('photo').addEventListener('change',e=>{
-  const file=e.target.files&&e.target.files[0]; if(!file)return;
-  const url=URL.createObjectURL(file),img=new Image();
-  img.onload=()=>{photo=img;URL.revokeObjectURL(url);$('zoom').value=1;$('moveX').value=0;$('moveY').value=0;draw();};
-  img.onerror=()=>{URL.revokeObjectURL(url);alert('Could not load this image. Please try another photo.');};
-  img.src=url;
-});
-['name','batch','zoom','moveX','moveY'].forEach(id=>$(id).addEventListener('input',draw));
-$('reset').addEventListener('click',()=>{
-  photo=null;$('photo').value='';$('zoom').value=1;$('moveX').value=0;$('moveY').value=0;draw();
-});
-$('download').addEventListener('click',()=>{
-  if(!photo)return;
-  canvas.toBlob(blob=>{
-    if(!blob)return;
-    const url=URL.createObjectURL(blob),a=document.createElement('a');
-    const safe=($('name').value.trim()||'reunion-profile').replace(/[^a-z0-9_-]+/gi,'-');
-    a.href=url;a.download=safe+'-mechanical-reunion-2027.png';a.click();
-    setTimeout(()=>URL.revokeObjectURL(url),1000);
-  },'image/png');
-});
-draw();
+
+  function draw() {
+    ctx.clearRect(0,0,W,H);
+    ctx.fillStyle = '#eaf2fb';
+    ctx.fillRect(0,0,W,H);
+    if (userImage) {
+      const scale = baseScale * zoom;
+      const dw = userImage.width * scale, dh = userImage.height * scale;
+      ctx.drawImage(userImage, (W-dw)/2 + offsetX, (H-dh)/2 + offsetY, dw, dh);
+    }
+    if (frameReady) ctx.drawImage(frame,0,0,W,H);
+  }
+
+  function setImage(img) {
+    userImage = img;
+    baseScale = Math.max(W/img.width, H/img.height);
+    zoom = 1; offsetX = 0; offsetY = 0;
+    zoomInput.value = '1'; zoomInput.disabled = false;
+    zoomValue.value = '1.0×';
+    downloadBtn.disabled = false; resetBtn.disabled = false;
+    status.textContent = 'Photo loaded. Drag it in the preview and adjust the zoom.';
+    draw();
+  }
+
+  photoInput.addEventListener('change', e => {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+    if (!file.type.startsWith('image/')) {
+      status.textContent = 'Please choose an image file (JPG, PNG or WebP).'; return;
+    }
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => { setImage(img); URL.revokeObjectURL(url); };
+    img.onerror = () => { status.textContent = 'That file could not be read. Please try another JPG or PNG.'; URL.revokeObjectURL(url); };
+    img.src = url;
+  });
+
+  zoomInput.addEventListener('input', () => {
+    zoom = Number(zoomInput.value);
+    zoomValue.value = zoom.toFixed(1) + '×';
+    draw();
+  });
+
+  resetBtn.addEventListener('click', () => {
+    zoom = 1; offsetX = 0; offsetY = 0;
+    zoomInput.value = '1'; zoomValue.value = '1.0×'; draw();
+  });
+
+  function pointOnCanvas(e) {
+    const r = canvas.getBoundingClientRect();
+    return { x:(e.clientX-r.left)*W/r.width, y:(e.clientY-r.top)*H/r.height };
+  }
+  canvas.addEventListener('pointerdown', e => {
+    if (!userImage) return;
+    pointer = e.pointerId; canvas.setPointerCapture(pointer);
+    const p = pointOnCanvas(e);
+    startX = p.x; startY = p.y; originX = offsetX; originY = offsetY;
+    canvas.classList.add('dragging');
+  });
+  canvas.addEventListener('pointermove', e => {
+    if (pointer !== e.pointerId) return;
+    const p = pointOnCanvas(e);
+    offsetX = originX + p.x-startX; offsetY = originY + p.y-startY;
+    draw();
+  });
+  function endDrag() { pointer = null; canvas.classList.remove('dragging'); }
+  canvas.addEventListener('pointerup', endDrag);
+  canvas.addEventListener('pointercancel', endDrag);
+
+  downloadBtn.addEventListener('click', () => {
+    if (!userImage || !frameReady) return;
+    draw();
+    canvas.toBlob(blob => {
+      if (!blob) { status.textContent = 'Could not create the image. Please try again.'; return; }
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = 'IUBAT-Mechanical-Alumni-Reunion-2027.png';
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      status.textContent = 'Your reunion profile picture has been downloaded.';
+    }, 'image/png');
+  });
+
+  frame.onload = prepareFrame;
+  frame.onerror = () => { status.textContent = 'The reunion frame could not be loaded. Check that assets/reunion-frame.png is included.'; };
+  frame.src = 'assets/reunion-frame.png';
+})();
 </script>
 </body>
 </html>
